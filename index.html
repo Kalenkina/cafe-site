@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coffee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica", sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            color: #222;
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: #000;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+        
+        .nav a {
+            color: white;
+            margin-left: 22px;
+            text-decoration: none;
+            opacity: 0.85;
+        }
+        
+        .nav a:hover {
+            opacity: 1;
+        }
+        
+        .burger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .hero {
+            position: relative;
+            margin-top: 70px;
+        }
+        
+        .hero img {
+            width: 100%;
+        }
+        
+        .hero-text {
+            position: absolute;
+            top: 35%;
+            left: 8%;
+            color: white;
+        }
+        
+        .block-text {
+            position: absolute;
+            top: 35%;
+            left: 8%;
+            color: white;
+        }
+        
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: #000;
+            color: white;
+            display: inline-block;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn.white {
+            background: white;
+            color: black;
+        }
+        
+        .two-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        .block {
+            position: relative;
+            width: 40%;
+        }
+        
+        .block img {
+            width: 100%;
+            height: 300px;
+            border-radius: 6px;
+        }
+        
+        .overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+        
+        .banner {
+            background: #d4851c;
+            padding: 120px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .banner h2 {
+            font-size: 36px;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        
+        .featured {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .featured img {
+            width: 40%;
+        }
+        
+        .featured h3 {
+            margin-top: 20px;
+            font-size: 24px;
+        }
+        
+        .grid {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .grid-items img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .appartement {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .appartement img {
+            width: 80%;
+            border-radius: 8px;
+        }
+        
+        .appartement h2 {
+            margin-top: 20px;
+        }
+        
+        .journal {
+            background: #08251d;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .journal-images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .journal-images img {
+            width: 30%;
+            border-radius: 8px;
+        }
+        
+        .footer {
+            background: black;
+            color: white;
+            padding: 60px 30px;
+        }
+        
+        .footer-columns {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer .column a {
+            display: block;
+            margin-top: 8px;
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .footer .column a:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 1200px) {
+            .hero-text h1 {
+                font-size: 40px;
+            }
+            .hero-text a {
+                font-size: 22px;
+            }
+            .two-links .block {
+                width: 48%;
+            }
+            .grid-items {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000;
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .burger {
+                display: block;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .hero-text a {
+                font-size: 18px;
+            }
+            .two-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .two-links .block {
+                width: 80%;
+            }
+            .grid-items {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .appartement img {
+                width: 90%;
+            }
+            .journal-images {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .journal-images img {
+                width: 90%;
+            }
+            .footer-columns {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-text {
+                top: 25%;
+                left: 5%;
+            }
+            .hero-text h1 {
+                font-size: 26px;
+            }
+            .hero-text a {
+                font-size: 16px;
+            }
+            .two-links .block {
+                width: 100%;
+            }
+            .grid-items {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        .fade-in{
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.8s ease;
+        }
+        .fade-in.show{
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-ani{
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+        .scroll-ani.visible{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">coffee</div>
+
+        <nav class="nav" id="nav">
+            <a href="#">Menu</a>
+            <a href="#">Sets</a>
+            <a href="#">Store</a>
+            <a href="#">Office</a>
+            <a href="#">Our location</a>
+            <a href="#">Contact</a>
+            <a href="#" class="cart">🛒</a>
+        </nav>
+
+        <div class="burger" id="burger">☰</div>
+    </header>
+
+
+    <section class="hero">
+        <img src="https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/48/2024/08/16031419/Ikigai-Garden-Cafe.png" alt="">
+        <div class="hero-text fade-in">
+            <h1>Shuraside</h1>
+            <a style="font-size: 25px;">The morning starts with coffee</a>
+        </div>
+    </section>
+
+    <section class="two-links scroll-ani">
+        <div class="block">
+            <img src="https://th.bing.com/th/id/R.1428dab10e816b5fb74a0dd89ea9ced9?rik=tUgpCWgcuUoNFQ&riu=http%3a%2f%2fstatic.messynessychic.com%2fwp-content%2fuploads%2f2013%2f01%2f20130103-140340.jpg&ehk=Gl3IpL5wuM4zJ2W5P06lAOlqHaAxgOm6EzQyKhwii8Y%3d&risl=&pid=ImgRaw&r=0">
+            <div class="block-text">
+                <h1>Street 148B</h1>
+                <a>coffee</a>
+            </div>
+        </div>
+
+        <div class="block">
+            <img src="https://f.kyivmaps.com/location/2870/800x600-ae6NR.jpg">
+            <div class="block-text">
+                <h1>Street 258F</h1>
+                <a>coffee</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <h2>
+            You can also buy our coffee in the store!
+        </h2>
+        <a href="#" class="btn white">Go to the store</a>
+    </section>
+
+    <section class="featured scroll-ani">
+        <img src="https://fruitbasket.limepack.com/blog/wp-content/uploads/2024/03/pexels-jason-toevs-2068296.jpg">
+        <h3>Set</h3>
+    </section>
+
+    <section class="grid">
+        <h3>Menu</h3>
+
+        <div class="grid-items scroll-ani">
+            <img src="https://avatars.mds.yandex.net/get-eda/15475554/e8f23fd09917d829fc0255e265e1c749/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/16473711/beba2877ab0c3b79e069096dc91f0aec/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/16473711/eaca4590b5f6620626ad21793a81b984/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/16289781/9b67c77a6ae755df22b145a4e5be0e56/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/15475554/943082a4be10cc413eab3cff42315b25/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/15377433/89b2d6425b778e8d08ca7cbf422bf24e/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/15475554/96e0ca4e876a5cf905cf8d5c25592a0a/orig">
+            <img src="https://avatars.mds.yandex.net/get-eda/16321539/19b0b9df7586665bb78b46fbc7711794/orig">
+        </div>
+    </section>
+
+    <section class="appartement scroll-ani">
+        <img src="https://archinect.gumlet.io/uploads/00/000461f6a211cc010f5af7c6631f449d.jpg?auto=compress%2Cformat&enlarge=true&w=728&dpr=3">
+        <h2>Main building</h2>
+    </section>
+
+    <section class="journal">
+        <a class="btn">Out contacts</a>
+
+        <div class="journal-images scroll-ani">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.fJeUu-GFtVgHceFlHfi3nQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+            <img src="https://media.istockphoto.com/id/508858458/photo/interior-of-coffee-shop-with-customers-using-digital-devices.jpg?s=612x612&w=0&k=20&c=YLCEYj4aPlJgU9upJucZ6z7kCSxc7CatEn34E37O4Sw=">
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div class="column">
+                <h4>Aide</h4>
+                <a href="#">FAQ</a>
+                <a href="#">CGV</a>
+                <a href="#">CGU</a>
+            </div>
+
+            <div class="column">
+                <h4>about Us</h4>
+                <a href="#">Menu</a>
+                <a href="#">Store</a>
+                <a href="#">Location</a>
+            </div>
+
+            <div class="column">
+                <h4>Adresses</h4>
+                <p>Street 148B <br> Street 258F</p>
+            </div>
+
+            <div class="column">
+                <h4>Social media</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Newsletter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = ()=>{
+            document.querySelectorAll('.fade-in').forEach(el=>{
+                el.classList.add('show');
+            });
+        };
+
+        const observer = new IntersectionObserver(entries=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){
+                    entry.target.classList.add("visible");
+                }
+            });
+        });
+        document.querySelectorAll(".scroll-ani").forEach(el=>observer.observe(el));
+
+        const burger = document.getElementById("burger");
+        const nav = document.getElementById("nav");
+
+        burger.onclick = () => {
+            nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+        };
+    </script>
+</body>
+</html>
